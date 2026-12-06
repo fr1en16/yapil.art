@@ -1,0 +1,2 @@
+# Never publish Finder metadata from local macOS builds.
+.DS_Store
