@@ -27,7 +27,7 @@ const isVideo = /\.(webm|mp4)(?:\?|$)/i.test(c.cover);
 const poster = isVideo
   ? videoPoster(c.cover)
   : c.cover;
-const ogImage = c.socialImage || mediaUrl(`/open-graph/${c.slug}.png`);
+const ogImage = `/open-graph/case-v2/${c.slug}.png`;
 const caseCoverUrl = cover ? new URL(cover, Astro.site).href : c.socialImage;
 const metaDescriptionParts = [
   `Кейс ${c.title}: ${c.summary.replace(/[.!?]+$/, '')}.`,

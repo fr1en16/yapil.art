@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import cloudflare from '@astrojs/cloudflare';
+import caseShareImages from './scripts/case-share-images.mjs';
 import tailwindcss from '@tailwindcss/vite';
 import sanity from '@sanity/astro';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -59,6 +60,7 @@ export default defineConfig({
     port: 4321,
   },
   integrations: [
+    caseShareImages(),
     sitemap({
       filter: (page) => {
         const pathname = new URL(page).pathname;
