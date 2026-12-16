@@ -27,7 +27,7 @@ export async function renderCaseShare(title, subtitle) {
     ctx.fillStyle = '#0a0a0a';
     ctx.fillRect(526, 62, 148, 53);
     ctx.fillStyle = '#f4ece9';
-    ctx.textAlign = 'center';
+    ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
 
     const fit = (value, initial) => {
@@ -37,12 +37,13 @@ export async function renderCaseShare(title, subtitle) {
       }
     };
 
-    fit(title, 48);
-    ctx.fillText(title, width / 2, 84, 1040);
-    if (subtitle) {
-      fit(subtitle, 24);
-      ctx.fillText(subtitle, width / 2, 130, 1040);
-    }
+    const drawLine = (value, size, baseline) => {
+      fit(value, size);
+      const lineWidth = Math.min(ctx.measureText(value).width, 1040);
+      ctx.fillText(value, (width - lineWidth) / 2, baseline, 1040);
+    };
+    drawLine(title, 48, 84);
+    if (subtitle) drawLine(subtitle, 24, 130);
 
     const data = surface.toDataURL('image/png').split(',')[1];
     if (!data) throw new Error('Failed to encode case share image');
