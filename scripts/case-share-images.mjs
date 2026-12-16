@@ -19,7 +19,7 @@ export async function renderCaseShare(title, subtitle) {
   try {
     const ctx = surface.getContext('2d');
     if (!ctx) throw new Error('Cannot initialize case share canvas');
-    surface.loadFont(font, { family: 'Yapil Cover' });
+    surface.loadFont(font, { family: 'YapilCover' });
     const image = surface.decodeImage(base);
     ctx.drawImage(image, 0, 0);
     // The wordmark is baked into the homepage bitmap on a flat #0a0a0a
@@ -32,7 +32,7 @@ export async function renderCaseShare(title, subtitle) {
 
     const fit = (value, initial) => {
       for (let size = initial; size >= 14; size--) {
-        ctx.font = `${size}px "Yapil Cover"`;
+        ctx.font = `${size}px YapilCover`;
         if (ctx.measureText(value).width <= 1040) break;
       }
     };
