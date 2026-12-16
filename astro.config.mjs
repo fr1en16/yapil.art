@@ -46,6 +46,7 @@ export default defineConfig({
   },
   adapter: cloudflare(),
   redirects: {
+    '/portfolio': { destination: '/cv', status: 301 },
     '/en': { destination: '/', status: 301 },
     '/en/privacy': { destination: '/privacy', status: 301 },
     ...legacyEnglishCaseRedirects,
@@ -63,6 +64,8 @@ export default defineConfig({
       filter: (page) => {
         const pathname = new URL(page).pathname;
         const normalizedPath = pathname.replace(/\/$/, '') || '/';
+
+        if (normalizedPath === '/portfolio') return false;
 
         if (['/ads/corporate-site', '/ads/landing', '/ads/online-store'].includes(normalizedPath)) return false;
 
